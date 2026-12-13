@@ -25,14 +25,21 @@ document.addEventListener('DOMContentLoaded', () => {
         "2-1-3": [ {top:8, left:50}, {top:18, left:30}, {top:18, left:70}, {top:32, left:50}, {top:48, left:20}, {top:48, left:50}, {top:48, left:80} ]
     };
 
-    let defaultHomePlayers = [];
-    let defaultAwayPlayers = [];
+    let defaultHomePlayers = [
+        {name: "Ahmet (K)", no: "1"}, {name: "Mehmet", no: "2"}, {name: "Can", no: "3"}, 
+        {name: "Burak", no: "4"}, {name: "Ali", no: "5"}, {name: "Veli", no: "6"}, {name: "Hasan", no: "7"}
+    ];
+    let defaultAwayPlayers = [
+        {name: "Volkan (K)", no: "1"}, {name: "Gökhan", no: "2"}, {name: "Servet", no: "3"}, 
+        {name: "Emre", no: "4"}, {name: "Arda", no: "5"}, {name: "Tuncay", no: "6"}, {name: "Semih", no: "7"}
+    ];
+    
     let playerIdCounter = 1;
 
     const elements = {
         pitch: document.getElementById('pitch'), exportPdfBtn: document.getElementById('exportPdfBtn'),
-        poolHome: document.getElementById('playerPoolHome'), formHome: document.getElementById('homeFormationSelect'), inHomeTeam: document.getElementById('homeTeamNameInput'), inHomeMgr: document.getElementById('homeManagerInput'), inHomeNew: document.getElementById('newHomePlayerName'), btnHomeAdd: document.getElementById('addHomePlayerBtn'), disHomeTeam: document.getElementById('displayHomeTeam'), disHomeMgr: document.getElementById('displayHomeManager'),
-        poolAway: document.getElementById('playerPoolAway'), formAway: document.getElementById('awayFormationSelect'), inAwayTeam: document.getElementById('awayTeamNameInput'), inAwayMgr: document.getElementById('awayManagerInput'), inAwayNew: document.getElementById('newAwayPlayerName'), btnAwayAdd: document.getElementById('addAwayPlayerBtn'), disAwayTeam: document.getElementById('displayAwayTeam'), disAwayMgr: document.getElementById('displayAwayManager'),
+        poolHome: document.getElementById('playerPoolHome'), formHome: document.getElementById('homeFormationSelect'), inHomeTeam: document.getElementById('homeTeamNameInput'), inHomeMgr: document.getElementById('homeManagerInput'), inHomeNewName: document.getElementById('newHomePlayerName'), inHomeNewNo: document.getElementById('newHomePlayerNumber'), btnHomeAdd: document.getElementById('addHomePlayerBtn'), disHomeTeam: document.getElementById('displayHomeTeam'), disHomeMgr: document.getElementById('displayHomeManager'),
+        poolAway: document.getElementById('playerPoolAway'), formAway: document.getElementById('awayFormationSelect'), inAwayTeam: document.getElementById('awayTeamNameInput'), inAwayMgr: document.getElementById('awayManagerInput'), inAwayNewName: document.getElementById('newAwayPlayerName'), inAwayNewNo: document.getElementById('newAwayPlayerNumber'), btnAwayAdd: document.getElementById('addAwayPlayerBtn'), disAwayTeam: document.getElementById('displayAwayTeam'), disAwayMgr: document.getElementById('displayAwayManager'),
     };
 
     function init() {
@@ -43,19 +50,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadDefaultPlayers() {
-        defaultHomePlayers.forEach(name => createPlayerElement(name, 'home'));
-        defaultAwayPlayers.forEach(name => createPlayerElement(name, 'away'));
+        defaultHomePlayers.forEach(p => createPlayerElement(p.name, p.no, 'home'));
+        defaultAwayPlayers.forEach(p => createPlayerElement(p.name, p.no, 'away'));
     }
 
-    function createPlayerElement(name, team) {
+    function createPlayerElement(name, number, team) {
         const playerDiv = document.createElement('div');
         playerDiv.className = `player ${team}-player`;
         playerDiv.draggable = true;
         playerDiv.id = `player_${playerIdCounter++}`;
         playerDiv.dataset.team = team; 
         playerDiv.dataset.playerName = name;
+        playerDiv.dataset.playerNumber = number || ''; 
         
+        const circle = document.createElement('div');
+        circle.className = 'player-circle';
+        circle.textContent = number || '';
+        playerDiv.appendChild(circle);
+
         const nameSpan = document.createElement('span');
+        nameSpan.className = 'player-name-label';
         nameSpan.textContent = name;
         playerDiv.appendChild(nameSpan);
 
@@ -99,13 +113,9 @@ document.addEventListener('DOMContentLoaded', () => {
             slot.addEventListener('dragleave', handleDragLeave);
             slot.addEventListener('drop', handleDropToSlot);
             
-            // ==========================================
-            // YENİ: TIKLAYARAK YEDEKLERDEN SEÇİM EKRANI (MODAL)
-            // ==========================================
             slot.addEventListener('click', (e) => {
-                if (e.target.closest('.player')) return; // Slot doluyken tıklanırsa işlem yapma
+                if (e.target.closest('.player')) return; 
                 if (slot.children.length > 0) return;
-                
                 openPlayerSelectionModal(team, slot);
             });
 
@@ -122,28 +132,25 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Modal Arka Planı
         const overlay = document.createElement('div');
         overlay.className = 'modal-overlay';
         overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
 
-        // Modal Kutusu
         const content = document.createElement('div');
         content.className = 'modal-content';
 
         const title = document.createElement('h3');
         title.innerHTML = team === 'home' ? '<i class="fa-solid fa-house" style="color:#38bdf8;"></i> Mavi Takımdan Seç' : '<i class="fa-solid fa-plane" style="color:#ef4444;"></i> Kırmızı Takımdan Seç';
 
-        // Oyuncu Listesi (Dropdown)
         const select = document.createElement('select');
         benchPlayers.forEach(p => {
             const opt = document.createElement('option');
             opt.value = p.id;
-            opt.textContent = p.dataset.playerName;
+            const pNum = p.dataset.playerNumber;
+            opt.textContent = `${pNum ? pNum + ' - ' : ''}${p.dataset.playerName}`;
             select.appendChild(opt);
         });
 
-        // Butonlar
         const btnContainer = document.createElement('div');
         btnContainer.className = 'modal-buttons';
 
@@ -189,7 +196,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function handleDragLeave(e) { e.currentTarget.classList.remove('drag-over-home', 'drag-over-away'); }
 
-    // SLOTA SÜRÜKLEYİP BIRAKMA
     function handleDropToSlot(e) {
         e.preventDefault(); e.stopPropagation();
         const slot = e.currentTarget;
@@ -201,10 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const playerTeam = playerEl.dataset.team; 
 
-        const isSlotHome = slot.classList.contains('slot-home');
-        const isSlotAway = slot.classList.contains('slot-away');
-
-        if ((playerTeam === 'home' && isSlotAway) || (playerTeam === 'away' && isSlotHome)) {
+        if ((playerTeam === 'home' && slot.classList.contains('slot-away')) || (playerTeam === 'away' && slot.classList.contains('slot-home'))) {
             alert("HATA: Oyuncu kendi takımının sahasına yerleştirilmeli!"); return;
         }
 
@@ -214,7 +217,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // SAHAYA SERBEST BIRAKMA 
     function setupPitchFreeDrop() {
         elements.pitch.addEventListener('dragover', (e) => e.preventDefault());
         elements.pitch.addEventListener('drop', (e) => {
@@ -245,9 +247,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ==========================================
-    // KULÜBEYE GERİ ALMA (HATA KESİN ÇÖZÜLDÜ)
-    // ==========================================
     [elements.poolHome, elements.poolAway].forEach(pool => {
         pool.addEventListener('dragover', (e) => e.preventDefault());
         pool.addEventListener('drop', (e) => {
@@ -256,7 +255,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const playerEl = document.getElementById(playerId);
             if(!playerEl) return;
 
-            // Takım verisi her zaman güvence altında (DOM üzerinden okunur)
             const playerTeam = playerEl.dataset.team; 
 
             if((playerTeam === 'home' && pool.id === 'playerPoolHome') || (playerTeam === 'away' && pool.id === 'playerPoolAway')) {
@@ -268,9 +266,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- YAPISAL DÖNÜŞÜM FONKSİYONLARI ---
     function structurePlayerForPitch(playerEl, isFree = false) {
         const name = playerEl.dataset.playerName || 'Oyuncu';
+        const number = playerEl.dataset.playerNumber || '';
         playerEl.innerHTML = ''; 
         
         if (isFree) {
@@ -280,18 +278,44 @@ document.addEventListener('DOMContentLoaded', () => {
             playerEl.style.cssText = ''; 
         }
 
+        playerEl.setAttribute('title', 'Tıklayarak kulübeye gönder');
+
+        const circle = document.createElement('div');
+        circle.className = 'player-circle';
+        circle.textContent = number;
+        playerEl.appendChild(circle);
+
         const label = document.createElement('span');
+        label.className = 'player-name-label';
         label.textContent = name;
         playerEl.appendChild(label);
+
+        playerEl.onclick = function(e) {
+            e.stopPropagation(); 
+            const playerTeam = playerEl.dataset.team; 
+            const pool = playerTeam === 'home' ? elements.poolHome : elements.poolAway;
+            restorePlayerForPool(playerEl);
+            pool.appendChild(playerEl);
+        };
     }
 
     function restorePlayerForPool(playerEl) {
         const name = playerEl.dataset.playerName || 'Oyuncu';
+        const number = playerEl.dataset.playerNumber || '';
         playerEl.classList.remove('on-pitch-free');
         playerEl.style.cssText = ''; 
         playerEl.innerHTML = '';
         
+        playerEl.removeAttribute('title');
+        playerEl.onclick = null; 
+        
+        const circle = document.createElement('div');
+        circle.className = 'player-circle';
+        circle.textContent = number;
+        playerEl.appendChild(circle);
+
         const nameSpan = document.createElement('span');
+        nameSpan.className = 'player-name-label';
         nameSpan.textContent = name;
         playerEl.appendChild(nameSpan);
 
@@ -307,21 +331,59 @@ document.addEventListener('DOMContentLoaded', () => {
         elements.inHomeTeam.addEventListener('input', (e) => elements.disHomeTeam.textContent = e.target.value || 'EV SAHİBİ');
         elements.inHomeMgr.addEventListener('input', (e) => elements.disHomeMgr.textContent = e.target.value || '-');
         elements.btnHomeAdd.addEventListener('click', () => addCustomPlayer('home'));
-        elements.inHomeNew.addEventListener('keypress', (e) => { if(e.key === 'Enter') addCustomPlayer('home') });
+        elements.inHomeNewName.addEventListener('keypress', (e) => { if(e.key === 'Enter') addCustomPlayer('home') });
 
         elements.formAway.addEventListener('change', (e) => renderTeamFormation('away', e.target.value));
         elements.inAwayTeam.addEventListener('input', (e) => elements.disAwayTeam.textContent = e.target.value || 'DEPLASMAN');
         elements.inAwayMgr.addEventListener('input', (e) => elements.disAwayMgr.textContent = e.target.value || '-');
         elements.btnAwayAdd.addEventListener('click', () => addCustomPlayer('away'));
-        elements.inAwayNew.addEventListener('keypress', (e) => { if(e.key === 'Enter') addCustomPlayer('away') });
+        elements.inAwayNewName.addEventListener('keypress', (e) => { if(e.key === 'Enter') addCustomPlayer('away') });
 
         elements.exportPdfBtn.addEventListener('click', exportTacticsPDF);
     }
 
+    // ==============================================================
+    // YENİ: KATI KURALLI (VALIDATION) OYUNCU EKLEME FONKSİYONU
+    // ==============================================================
     function addCustomPlayer(team) {
-        const input = team === 'home' ? elements.inHomeNew : elements.inAwayNew;
-        const name = input.value.trim();
-        if (name) { createPlayerElement(name, team); input.value = ''; }
+        const inputName = team === 'home' ? elements.inHomeNewName : elements.inAwayNewName;
+        const inputNo = team === 'home' ? elements.inHomeNewNo : elements.inAwayNewNo;
+        
+        const name = inputName.value.trim();
+        const no = inputNo.value.trim();
+        
+        // Kural 1: Numara boş olamaz
+        if (!no) {
+            alert("Lütfen oyuncu için bir forma numarası girin!");
+            inputNo.focus();
+            return;
+        }
+
+        // Kural 2: Numara sadece 1-99 arası sayı olmalıdır
+        if (isNaN(no) || Number(no) < 1 || Number(no) > 99) {
+            alert("Forma numarası 1 ile 99 arasında bir sayı olmalıdır!");
+            inputNo.focus();
+            return;
+        }
+
+        // Kural 3: İsim boş olamaz
+        if (!name) {
+            alert("Lütfen oyuncu için bir isim girin!");
+            inputName.focus();
+            return;
+        }
+
+        // Kural 4: İsim sadece sayılardan oluşamaz (Örn: "123" girilemez)
+        if (!isNaN(name)) {
+            alert("Oyuncu ismi sadece sayılardan oluşamaz! Lütfen geçerli bir metin girin.");
+            inputName.focus();
+            return;
+        }
+        
+        // Tüm kurallar geçildiyse oyuncuyu ekle
+        createPlayerElement(name, no, team); 
+        inputName.value = ''; 
+        inputNo.value = '';
     }
 
     function exportTacticsPDF() {

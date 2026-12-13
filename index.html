@@ -3,15 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Halı Saha Taktik Odası Demo</title>
+    <title>Halı Saha Savaş Taktik Demo</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mobile-drag-drop@2.3.0-rc.2/default.min.css">
     <script src="https://cdn.jsdelivr.net/npm/mobile-drag-drop@2.3.0-rc.2/index.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mobile-drag-drop@2.3.0-rc.2/scroll-behaviour.min.js"></script>
-
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -47,10 +45,11 @@
                     </select>
                 </div>
                 <div class="input-group add-player-group">
-                    <input type="text" id="newHomePlayerName" placeholder="Mavi Oyuncu Ekle">
+                    <input type="number" id="newHomePlayerNumber" placeholder="No" min="1" max="99" class="player-no-input">
+                    <input type="text" id="newHomePlayerName" placeholder="Mavi Oyuncu Ekle" class="player-name-input">
                     <button id="addHomePlayerBtn"><i class="fa-solid fa-plus"></i></button>
                 </div>
-                <div class="player-pool" id="playerPoolHome"></div>
+                <div class="player-pool home-pool" id="playerPoolHome"></div>
             </div>
 
             <div class="divider">VS</div>
@@ -72,10 +71,11 @@
                     </select>
                 </div>
                 <div class="input-group add-player-group">
-                    <input type="text" id="newAwayPlayerName" placeholder="Kırmızı Oyuncu Ekle">
+                    <input type="number" id="newAwayPlayerNumber" placeholder="No" min="1" max="99" class="player-no-input">
+                    <input type="text" id="newAwayPlayerName" placeholder="Kırmızı Oyuncu Ekle" class="player-name-input">
                     <button id="addAwayPlayerBtn"><i class="fa-solid fa-plus"></i></button>
                 </div>
-                <div class="player-pool" id="playerPoolAway"></div>
+                <div class="player-pool away-pool" id="playerPoolAway"></div>
             </div>
         </div>
     </aside>
@@ -99,11 +99,11 @@
                     <div class="goal goal-top"></div>
                     <div class="goal goal-bottom"></div>
                     <div class="pitch-lines">
-                        <div class="box-top"><div class="penalty-arc"></div></div>
-                        <div class="box-bottom"><div class="penalty-arc"></div></div>
+                        <div class="box-top"><div class="penalty-arc"></div><div class="penalty-spot"></div></div>
+                        <div class="box-bottom"><div class="penalty-arc"></div><div class="penalty-spot"></div></div>
                         <div class="center-line"></div>
                         <div class="center-circle"><div class="center-spot"></div></div>
-                    </div>
+                        </div>
                 </div>
             </div>
         </div>

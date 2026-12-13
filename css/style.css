@@ -1,5 +1,5 @@
 /* ============================================================
-   HALI SAHA SAVAŞ ODASI PRO - KUSURSUZ MOBİL UYUMLU (SON SÜRÜM)
+   HALI SAHA SAVAŞ ODASI PRO - TASARIM VE DÜZEN (SON)
    ============================================================ */
 :root {
     --bg-dark: #080a10; 
@@ -18,19 +18,10 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
-
-/* Masaüstünde tam ekran kilitli, mobilde aşağı kaydırılabilir olur (Media Query ile ezilir) */
-body { 
-    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; 
-    background-color: var(--bg-dark); 
-    color: var(--text-main); 
-    display: flex; height: 100vh; overflow: hidden; 
-    letter-spacing: -0.01em;
-    -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
-}
+body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background-color: var(--bg-dark); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; letter-spacing: -0.01em; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 input, select, button { -webkit-user-select: auto; user-select: auto; font-family: inherit; }
 
-/* --- YAN PANEL (SIDEBAR) --- */
+/* YAN PANEL */
 .sidebar { width: 360px; background-color: var(--panel-bg); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 20px; z-index: 10; box-shadow: 10px 0 30px rgba(0,0,0,0.5); backdrop-filter: blur(10px); }
 .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); }
 .brand i { font-size: 1.5rem; color: var(--home-color); text-shadow: 0 0 10px var(--home-glow); }
@@ -38,7 +29,7 @@ input, select, button { -webkit-user-select: auto; user-select: auto; font-famil
 .global-controls { margin-bottom: 10px; }
 .mobile-hint { font-size: 0.75rem; color: #fbbf24; margin-top: 8px; text-align: center; display: none; font-weight: bold;}
 
-/* --- TAKIMLAR VE KONTROLLER --- */
+/* TAKIMLAR */
 .teams-container { flex: 1; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; padding-right: 5px; }
 .teams-container::-webkit-scrollbar { width: 5px; }
 .teams-container::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
@@ -49,31 +40,44 @@ input, select, button { -webkit-user-select: auto; user-select: auto; font-famil
 .team-panel h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
 .home-panel h3 { color: var(--home-color); text-shadow: 0 0 10px var(--home-glow); }
 .away-panel h3 { color: var(--away-color); text-shadow: 0 0 10px var(--away-glow); }
-.divider { text-align: center; font-weight: 900; color: var(--border-color); font-size: 0.8rem; margin: 5px 0; letter-spacing: 3px; }
+.divider { text-align: center; font-weight: 900; color: var(--text-muted); font-size: 0.8rem; margin: 5px 0; letter-spacing: 3px; } /* VS yazısı belirginleştirildi */
 
 .input-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
 input, select { padding: 10px 12px; background-color: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 0.9rem; transition: all 0.2s; }
 input:focus, select:focus { border-color: rgba(255,255,255,0.3); background-color: rgba(0,0,0,0.4); }
 
-.add-player-group { flex-direction: row; }
-.add-player-group input { flex: 1; border-radius: 8px 0 0 8px; }
-.add-player-group button { background-color: var(--border-color); color: white; border: none; padding: 0 18px; border-radius: 0 8px 8px 0; cursor: pointer; transition: background 0.2s; }
+/* OYUNCU EKLEME INPUT DÜZENİ */
+.add-player-group { display: flex; flex-direction: row; align-items: stretch; }
+.add-player-group .player-no-input { width: 60px; border-radius: 8px 0 0 8px; border-right: none; text-align: center; font-weight: bold;}
+/* Number input oklarını gizleme (Sade görünüm için) */
+.add-player-group .player-no-input::-webkit-outer-spin-button,
+.add-player-group .player-no-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.add-player-group .player-no-input[type=number] { -moz-appearance: textfield; }
+
+.add-player-group .player-name-input { flex: 1; border-radius: 0; }
+.add-player-group button { background-color: var(--border-color); color: white; border: none; padding: 0 16px; border-radius: 0 8px 8px 0; cursor: pointer; transition: background 0.2s; }
 .add-player-group button:hover { background-color: #475569; }
+
 .btn-primary { width: 100%; background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: white; border: none; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3); transition: all 0.2s; }
 .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4); }
 
-/* --- OYUNCU HAVUZU (YEDEK KULÜBESİ) --- */
+/* OYUNCU HAVUZU */
 .player-pool { min-height: 90px; max-height: 160px; background-color: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-.player-pool .player { padding: 8px 12px; border-radius: 6px; cursor: grab; font-size: 0.9rem; font-weight: 600; display: flex; flex-direction: row !important; align-items: center; gap: 10px; border: 1px solid #2a3441; color: white; background-color: #111827; position: relative; touch-action: none; }
-.player-pool .player::before { font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 1rem; }
+.player-pool .player { padding: 6px 10px; border-radius: 6px; cursor: grab; font-size: 0.9rem; font-weight: 600; display: flex; flex-direction: row !important; align-items: center; gap: 10px; border: 1px solid #2a3441; color: white; background-color: #111827; position: relative; touch-action: none; }
 .player-pool .player.home-player { border-left: 3px solid var(--home-color); } 
-.player-pool .player.home-player::before { content: '\f553'; color: var(--home-color); } 
 .player-pool .player.away-player { border-left: 3px solid var(--away-color); } 
-.player-pool .player.away-player::before { content: '\f553'; color: var(--away-color); }
 .player-pool .player .delete-btn { margin-left: auto; color: var(--text-muted); cursor: pointer; font-size: 0.9rem; padding: 2px 6px; transition: color 0.2s; }
 .player-pool .player .delete-btn:hover { color: #ef4444; }
 
-/* --- ANA İÇERİK VE TAM EKRAN SAHA --- */
+/* Kulübedeki Ufak Numaralı Daireler */
+.player-pool .player .player-circle { 
+    width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+    font-size: 0.75rem; font-weight: 800; color: white; border: 2px solid rgba(255,255,255,0.8); flex-shrink: 0;
+}
+.player-pool .player.home-player .player-circle { background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%); box-shadow: 0 0 5px var(--home-glow); }
+.player-pool .player.away-player .player-circle { background: linear-gradient(135deg, #f87171 0%, #ef4444 100%); box-shadow: 0 0 5px var(--away-glow); }
+
+/* ANA İÇERİK */
 .main-content { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px; position: relative; overflow: hidden; }
 .main-content::before { content: ''; position: absolute; top: -50px; left: -50px; right: -50px; bottom: -50px; background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 40%), radial-gradient(circle at 80% 80%, rgba(239, 68, 68, 0.15) 0%, transparent 40%), linear-gradient(to bottom, #0f172a, #080a10); filter: blur(20px); z-index: 1; }
 
@@ -104,13 +108,13 @@ input:focus, select:focus { border-color: rgba(255,255,255,0.3); background-colo
 .box-top .penalty-arc { top: 100%; }
 .box-bottom .penalty-arc { bottom: 100%; border-radius: 500px 500px 0 0; border-bottom: none; border-top: 3px solid var(--pitch-lines); }
 
-/* Nokta Şeklindeki Taktik Slotları */
+/* Taktik Slotları */
 .slot { width: 60px; height: 60px; position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; cursor: pointer;}
-.slot::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 14px; height: 14px; border-radius: 50%; pointer-events: none; border: 2px solid rgba(255,255,255,0.2); }
+.slot::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 14px; height: 14px; border-radius: 50%; pointer-events: none; border: 2px solid rgba(255,255,255,0.2); transition: transform 0.2s;}
 .slot-home::after { background-color: rgba(56, 189, 248, 0.3); } .slot-away::after { background-color: rgba(239, 68, 68, 0.3); }
-.slot:hover::after { transform: translate(-50%, -50%) scale(1.3); }
+.slot:hover::after { transform: translate(-50%, -50%) scale(1.4); }
 
-/* --- SAHADAKİ OYUNCU PULLARI --- */
+/* --- SAHADAKİ OYUNCULAR --- */
 .slot .player, .pitch > .player.on-pitch-free { 
     width: auto !important; height: auto !important; padding: 0 !important; margin: 0 !important; 
     background: transparent !important; border: none !important; box-shadow: none !important; border-radius: 0 !important;
@@ -118,35 +122,37 @@ input:focus, select:focus { border-color: rgba(255,255,255,0.3); background-colo
     overflow: visible !important; cursor: grab !important; z-index: 5 !important; transition: transform 0.2s !important;
 }
 
-/* KIRMIZI TAKIM (DEPLASMAN) İÇİN İSİMLERİ ÜSTE ALMA */
 .slot .player.away-player, .pitch > .player.on-pitch-free.away-player { flex-direction: column-reverse !important; }
 .slot .player:hover, .pitch > .player.on-pitch-free:hover { transform: scale(1.1) !important; }
 .pitch > .player.on-pitch-free { transform: translate(-50%, -50%); position: absolute; }
 .slot .player .delete-btn, .pitch > .player.on-pitch-free .delete-btn { display: none !important; }
 
-/* DAİRELER */
-.slot .player::before, .pitch > .player.on-pitch-free::before { 
-    content: '' !important; display: block !important; width: 44px !important; height: 44px !important; 
-    border-radius: 50% !important; border: 3px solid white !important; font-family: none !important;
+/* Sahadaki Numaralı Daireler */
+.slot .player .player-circle, .pitch > .player.on-pitch-free .player-circle { 
+    width: 44px !important; height: 44px !important; 
+    border-radius: 50% !important; border: 3px solid white !important; 
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    font-size: 1.1rem !important; font-weight: 900 !important; color: white !important;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6) !important;
 }
-.slot .player.home-player::before, .pitch > .player.on-pitch-free.home-player::before { 
+.slot .player.home-player .player-circle, .pitch > .player.on-pitch-free.home-player .player-circle { 
     background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%) !important; 
     box-shadow: 0 5px 15px rgba(14, 165, 233, 0.4), 0 0 10px var(--home-glow) !important; 
 }
-.slot .player.away-player::before, .pitch > .player.on-pitch-free.away-player::before { 
+.slot .player.away-player .player-circle, .pitch > .player.on-pitch-free.away-player .player-circle { 
     background: linear-gradient(135deg, #f87171 0%, #ef4444 100%) !important; 
     box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4), 0 0 10px var(--away-glow) !important; 
 }
 
 /* İSİM ETİKETLERİ */
-.slot .player span, .pitch > .player.on-pitch-free span {
+.slot .player span.player-name-label, .pitch > .player.on-pitch-free span.player-name-label {
     font-size: 0.65rem !important; font-weight: 800 !important; color: white !important; text-transform: uppercase !important;
     background: rgba(0, 0, 0, 0.75) !important; padding: 3px 6px !important; border-radius: 4px !important; border: 1px solid rgba(255, 255, 255, 0.2) !important;
     white-space: nowrap !important; max-width: 80px !important; overflow: hidden !important; text-overflow: ellipsis !important; 
     box-shadow: 0 2px 5px rgba(0,0,0,0.5) !important; display: block !important;
 }
 
-/* ================= MODAL (OYUNCU SEÇME EKRANI) ================= */
+/* MODAL */
 .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(4px); }
 .modal-content { background: var(--panel-bg); padding: 25px; border-radius: 12px; border: 1px solid var(--border-color); width: 320px; display: flex; flex-direction: column; gap: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); animation: modalFadeIn 0.2s ease-out; }
 @keyframes modalFadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
@@ -155,84 +161,31 @@ input:focus, select:focus { border-color: rgba(255,255,255,0.3); background-colo
 .modal-content select option { background: var(--panel-bg); color: white; }
 .modal-buttons { display: flex; gap: 10px; margin-top: 5px;}
 .modal-buttons button { flex: 1; padding: 12px; border-radius: 8px; cursor: pointer; border: none; font-weight: bold; font-size: 0.9rem; transition: all 0.2s; }
-.btn-cancel { background: #475569; color: white; }
-.btn-cancel:hover { background: #334155; }
-.btn-confirm { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: white; }
-.btn-confirm:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3); }
+.btn-cancel { background: #475569; color: white; } .btn-cancel:hover { background: #334155; }
+.btn-confirm { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: white; } .btn-confirm:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3); }
 
-
-/* =====================================================================
-   MOBİL UYUMLULUK: KUSURSUZ TAŞMA VE KAYDIRMA (SCROLL) DÜZELTMESİ
-   ===================================================================== */
+/* MOBİL UYUMLULUK */
 @media (max-width: 950px) {
-    /* 1. Body artık sabit (hidden) değil, dikey olarak kaydırılabilir (auto) */
-    body { 
-        flex-direction: column; 
-        height: auto !important; 
-        min-height: 100vh; 
-        overflow-y: auto !important; 
-        overflow-x: hidden; 
-    }
-    
-    /* 2. Sol menü tepeye gelir, yüksekliğini kendi ayarlar */
-    .sidebar { 
-        width: 100%; 
-        border-right: none; 
-        border-bottom: 2px solid var(--border-color); 
-        padding: 15px; 
-        box-shadow: 0 5px 20px rgba(0,0,0,0.3); 
-        flex-shrink: 0; 
-    }
-    
+    body { flex-direction: column; height: auto !important; min-height: 100vh; overflow-y: auto !important; overflow-x: hidden; }
+    .sidebar { width: 100%; border-right: none; border-bottom: 2px solid var(--border-color); padding: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); flex-shrink: 0; }
     .mobile-hint { display: block; } 
     .teams-container { flex-direction: row; gap: 10px; overflow-y: hidden; overflow-x: auto; padding-bottom: 5px;}
     .team-panel { flex: 0 0 300px; padding: 10px; }
     .divider { display: none; }
-    
-    /* 3. Ana saha içeriği serbest bırakıldı, sıfırlanması (çökmesi) engellendi */
-    .main-content { 
-        display: flex; 
-        flex-direction: column; 
-        padding: 10px; 
-        padding-top: 20px; 
-        height: auto; 
-        min-height: 700px; 
-        overflow: visible;
-    }
-    
+    .main-content { display: flex; flex-direction: column; padding: 10px; padding-top: 20px; height: auto; min-height: 700px; overflow: visible;}
     .main-content::before { filter: blur(15px); }
-    
-    /* 4. Saha konteynerine kesin yükseklik verildi ki mobilde alan kaybolmasın */
-    .export-container { 
-        padding: 15px; 
-        border-radius: 12px; 
-        height: 750px; /* Kesin yükseklik */
-        max-width: 100%; 
-        width: 100%; 
-        display: flex; 
-        flex-direction: column; 
-    }
-    
-    /* İç saha alanının konteyneri kaplaması zorlandı */
-    .pitch-container { 
-        flex: 1; 
-        min-height: 550px; 
-    }
-    
+    .export-container { padding: 15px; border-radius: 12px; height: 750px; max-width: 100%; width: 100%; display: flex; flex-direction: column; }
+    .pitch-container { flex: 1; min-height: 550px; }
     .match-header h1 { font-size: 1.1rem; }
 }
 
-/* Çok Küçük Ekranlar (Telefonlar) */
 @media (max-width: 600px) {
     .teams-container { flex-direction: column; overflow-x: hidden; overflow-y: visible;}
     .team-panel { flex: none; width: 100%; }
-    
     .export-container { height: 700px; padding: 10px; }
     .pitch-container { min-height: 500px; padding: 5px; }
-    
-    /* Mobilde oyuncular daha küçük olur (Sığması için) */
     .slot { width: 45px; height: 45px; }
     .slot::after { width: 10px; height: 10px; }
-    .slot .player::before, .pitch > .player.on-pitch-free::before { width: 34px !important; height: 34px !important; border-width: 2px !important;}
-    .slot .player span, .pitch > .player.on-pitch-free span { font-size: 0.55rem !important; padding: 2px 4px !important; max-width: 60px !important; }
+    .slot .player .player-circle, .pitch > .player.on-pitch-free .player-circle { width: 34px !important; height: 34px !important; font-size: 0.9rem !important; border-width: 2px !important;}
+    .slot .player span.player-name-label, .pitch > .player.on-pitch-free span.player-name-label { font-size: 0.55rem !important; padding: 2px 4px !important; max-width: 60px !important; }
 }
